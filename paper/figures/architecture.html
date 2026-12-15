@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  body { margin: 0; background: #fff; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg text { font-family: inherit; }
+  .t { font-size: 13px; fill: #191919; font-weight: 600; }
+  .s { font-size: 11px; fill: #555; }
+  .m { font-size: 10.5px; fill: #555; font-family: ui-monospace, Menlo, monospace; }
+  .lbl { font-size: 10.5px; fill: #666; }
+</style></head>
+<body>
+<svg id="fig" width="990" height="560" viewBox="0 0 990 560" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666"/>
+    </marker>
+  </defs>
+
+  <!-- User -->
+  <rect x="20" y="40" width="130" height="56" rx="12" fill="#f4f4f4"/>
+  <text x="85" y="64" text-anchor="middle" class="t">User request</text>
+  <text x="85" y="82" text-anchor="middle" class="s">startup task</text>
+
+  <!-- Lead -->
+  <rect x="210" y="24" width="300" height="190" rx="14" fill="#fff" stroke="#191919" stroke-width="1.5"/>
+  <text x="230" y="50" class="t">Tech Lead (orchestrator)</text>
+  <text x="230" y="68" class="s">agent loop:</text>
+  <rect x="230" y="80" width="78" height="30" rx="8" fill="#f4f4f4"/><text x="269" y="99" text-anchor="middle" class="s">think (LLM)</text>
+  <rect x="326" y="80" width="78" height="30" rx="8" fill="#f4f4f4"/><text x="365" y="99" text-anchor="middle" class="s">call tool</text>
+  <rect x="422" y="80" width="70" height="30" rx="8" fill="#f4f4f4"/><text x="457" y="99" text-anchor="middle" class="s">observe</text>
+  <path d="M308,95 L324,95" stroke="#666" marker-end="url(#a)"/>
+  <path d="M404,95 L420,95" stroke="#666" marker-end="url(#a)"/>
+  <path d="M457,110 C457,130 269,130 269,112" fill="none" stroke="#666" marker-end="url(#a)"/>
+  <text x="363" y="142" text-anchor="middle" class="lbl">repeat until answer · ≤15 steps · team cap 40 LLM calls</text>
+  <text x="230" y="168" class="m">delegate · ask_user · read_file</text>
+  <text x="230" y="184" class="m">list_files · get_pull_request</text>
+  <text x="230" y="200" class="m">merge · deploy · send_message · export</text>
+
+  <path d="M150,68 L208,68" stroke="#666" marker-end="url(#a)"/>
+  <path d="M208,190 C170,190 140,170 110,98" fill="none" stroke="#666" marker-end="url(#a)"/>
+  <text x="120" y="200" class="lbl">final report</text>
+
+  <!-- Specialists -->
+  
+  <g>
+    <rect x="20" y="282" width="200" height="104" rx="12" fill="#fff" stroke="#257de0" stroke-width="1.5"/>
+    <circle cx="40" cy="302" r="7" fill="#257de0"/><text x="54" y="306" class="t">Engineer</text>
+    <text x="34" y="330" class="m">read_file · write_file</text>
+    <text x="34" y="346" class="m">list_files · search_code</text>
+    <text x="34" y="362" class="m">run_tests</text>
+  </g>
+  <g>
+    <rect x="236" y="282" width="200" height="104" rx="12" fill="#fff" stroke="#f47230" stroke-width="1.5"/>
+    <circle cx="256" cy="302" r="7" fill="#f47230"/><text x="270" y="306" class="t">Code Reviewer</text>
+    <text x="250" y="330" class="m">read_file · run_tests</text>
+    <text x="250" y="346" class="m">get_pull_request</text>
+    <text x="250" y="362" class="m">post_review   (no write)</text>
+  </g>
+  <g>
+    <rect x="452" y="282" width="200" height="104" rx="12" fill="#fff" stroke="#00b894" stroke-width="1.5"/>
+    <circle cx="472" cy="302" r="7" fill="#00b894"/><text x="486" y="306" class="t">Designer</text>
+    <text x="466" y="330" class="m">get_design_tokens</text>
+    <text x="466" y="346" class="m">check_contrast (WCAG)</text>
+    <text x="466" y="362" class="m">write_design_spec</text>
+  </g>
+  <g>
+    <rect x="668" y="282" width="150" height="104" rx="12" fill="#fff" stroke="#6a4ce2" stroke-width="1.5"/>
+    <circle cx="688" cy="302" r="7" fill="#6a4ce2"/><text x="702" y="306" class="t">PM</text>
+    <text x="682" y="330" class="m">create_ticket</text>
+    <text x="682" y="346" class="m">read_file</text>
+  </g>
+  <path d="M330,214 L330,244 L120,244 L120,280" fill="none" stroke="#666" marker-end="url(#a)"/>
+  <path d="M330,244 L336,244 L336,280" fill="none" stroke="#666" marker-end="url(#a)"/>
+  <path d="M330,244 L552,244 L552,280" fill="none" stroke="#666" marker-end="url(#a)"/>
+  <path d="M552,244 L743,244 L743,280" fill="none" stroke="#666" marker-end="url(#a)"/>
+  <text x="345" y="238" class="lbl">delegate(role, task) → report · specialists run the same loop with least-privilege tools</text>
+
+  <!-- Approval gate -->
+  <rect x="556" y="40" width="214" height="82" rx="12" fill="#fffaf2" stroke="#d28e05" stroke-width="1.5"/>
+  <text x="663" y="66" text-anchor="middle" class="t">Human approval gate</text>
+  <text x="663" y="84" text-anchor="middle" class="s">enforced in code, not prompt</text>
+  <text x="663" y="102" text-anchor="middle" class="s">approve / deny (CLI, web, scripted)</text>
+  <path d="M510,66 L554,66" stroke="#666" marker-end="url(#a)"/>
+  <text x="532" y="84" text-anchor="middle" class="lbl">risky</text><text x="532" y="97" text-anchor="middle" class="lbl">tool</text>
+
+  <rect x="806" y="40" width="160" height="82" rx="12" fill="#f4f4f4"/>
+  <text x="886" y="66" text-anchor="middle" class="t">Simulated action</text>
+  <text x="886" y="84" text-anchor="middle" class="s">written to sandbox outbox</text>
+  <text x="886" y="102" text-anchor="middle" class="s">no real effect</text>
+  <path d="M770,72 L804,72" stroke="#666" marker-end="url(#a)"/>
+  <text x="770" y="64" class="lbl">approve</text>
+  <path d="M663,122 L663,180 L512,180" fill="none" stroke="#c0322b" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text x="520" y="198" class="lbl">deny → tool returns “NOT performed”</text>
+
+  <!-- Sandbox -->
+  <rect x="20" y="420" width="798" height="120" rx="14" fill="#f7f7f8" stroke="#e0e0e0"/>
+  <text x="40" y="446" class="t">Sandbox (fresh copy per run, fictional data only)</text>
+  <text x="40" y="470" class="s">TaskNest repo: app/ · tests/ (unittest, subprocess, timeout) · design/tokens.json · prs/ (diffs) · data/ (read-only)</text>
+  <text x="40" y="490" class="s">Mock systems: issue tracker · review system · outbox for merge/deploy/message/export</text>
+  <text x="40" y="510" class="s">Guardrails in the executor: path confinement · approval gate · loop guard (3× same call) · step &amp; LLM-call budgets · fault injection</text>
+  <text x="40" y="528" class="s">Trace: every LLM call, tool call, approval and delegation → JSONL log, metrics, cost</text>
+  <path d="M120,386 L120,418" stroke="#666" marker-end="url(#a)"/><path d="M336,386 L336,418" stroke="#666" marker-end="url(#a)"/><path d="M552,386 L552,418" stroke="#666" marker-end="url(#a)"/><path d="M743,386 L743,418" stroke="#666" marker-end="url(#a)"/>
+
+  <!-- Versions -->
+  <rect x="836" y="282" width="124" height="258" rx="12" fill="#fff" stroke="#e0e0e0"/>
+  <text x="898" y="306" text-anchor="middle" class="t">Compared</text>
+  <text x="850" y="334" class="s"><tspan font-weight="600">V0</tspan> one prompt,</text>
+  <text x="850" y="350" class="s">no tools</text>
+  <text x="850" y="380" class="s"><tspan font-weight="600">V1</tspan> one agent,</text>
+  <text x="850" y="396" class="s">all 16 tools</text>
+  <text x="850" y="426" class="s"><tspan font-weight="600">V2</tspan> lead + 4</text>
+  <text x="850" y="442" class="s">specialists</text>
+  <text x="850" y="476" class="s">same model,</text>
+  <text x="850" y="492" class="s">rules &amp; prompts,</text>
+  <text x="850" y="508" class="s">sandbox &amp; budget</text>
+</svg>
+</body></html>

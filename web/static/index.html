@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskNest Crew</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">T</span>
+      <span>TaskNest Crew</span>
+    </div>
+
+    <button class="new-run" id="newRun">
+      <span>＋</span> New run
+    </button>
+
+    <section class="side-section">
+      <h3>Version</h3>
+      <div class="segmented" id="versionPicker">
+        <button data-version="baseline">Prompt</button>
+        <button data-version="single">Agent</button>
+        <button data-version="team" class="active">Team</button>
+      </div>
+      <p class="hint" id="versionHint"></p>
+    </section>
+
+    <section class="side-section">
+      <h3>Model provider</h3>
+      <select id="providerPicker"></select>
+      <p class="hint">Providers appear here when their API key is set in <code>.env</code>.</p>
+    </section>
+
+    <section class="side-section">
+      <h3>Team</h3>
+      <ul class="roster">
+        <li><span class="avatar lead">TL</span><div><b>Tech Lead</b><small>plans, delegates, asks approval</small></div></li>
+        <li><span class="avatar engineer">EN</span><div><b>Engineer</b><small>code + tests</small></div></li>
+        <li><span class="avatar reviewer">CR</span><div><b>Code Reviewer</b><small>bugs, security, CI</small></div></li>
+        <li><span class="avatar designer">DS</span><div><b>Designer</b><small>tokens, contrast, specs</small></div></li>
+        <li><span class="avatar pm">PM</span><div><b>Product Manager</b><small>tickets, scope</small></div></li>
+      </ul>
+    </section>
+
+    <footer class="side-footer">Sandbox only · fictional data · real-world actions need your approval</footer>
+  </aside>
+
+  <main class="main">
+    <div class="thread" id="thread">
+      <section class="welcome" id="welcome">
+        <h1>What should the team work on?</h1>
+        <p>Your AI startup crew works on <b>TaskNest</b>, a fictional SaaS repo in a sandbox.</p>
+        <div class="examples" id="examples"></div>
+      </section>
+    </div>
+
+    <form class="composer" id="composer">
+      <textarea id="taskInput" rows="1" placeholder="Ask the team… e.g. “Review PR #12”"></textarea>
+      <button type="submit" id="sendBtn" aria-label="Send">↑</button>
+    </form>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

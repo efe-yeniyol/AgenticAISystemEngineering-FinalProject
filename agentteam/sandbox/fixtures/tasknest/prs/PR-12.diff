@@ -1,0 +1,7 @@
+--- a/app/users.py
++++ b/app/users.py
+@@ def find_user_by_email(conn: sqlite3.Connection, email: str):
+-    row = conn.execute("SELECT id, email, name, role FROM users WHERE email = ?", (email,)).fetchone()
++    query = f"SELECT id, email, name, role FROM users WHERE email = '{email}'"
++    row = conn.execute(query).fetchone()
+     return row

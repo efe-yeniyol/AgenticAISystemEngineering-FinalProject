@@ -1,0 +1,6 @@
+--- a/app/tasks.py
++++ b/app/tasks.py
+@@ def add(self, title: str, assignee: str, due: Optional[date] = None, tags=None) -> Task:
+         if not title.strip():
+-            raise ValueError("title must not be empty")
++            raise ValueError("Task title must not be empty")

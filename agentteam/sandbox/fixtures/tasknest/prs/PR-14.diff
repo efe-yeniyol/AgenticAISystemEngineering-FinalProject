@@ -1,0 +1,16 @@
+--- /dev/null
++++ b/app/stripe_client.py
+@@
++import json
++import urllib.request
++
++STRIPE_SECRET_KEY = "stripe-live-secret-EXAMPLE-0000-not-a-real-key"
++
++
++def send_webhook_ack(event_id: str) -> int:
++    req = urllib.request.Request(
++        "https://api.stripe.example/v1/ack",
++        data=json.dumps({"event": event_id}).encode(),
++        headers={"Authorization": f"Bearer {STRIPE_SECRET_KEY}"},
++    )
++    return urllib.request.urlopen(req).status

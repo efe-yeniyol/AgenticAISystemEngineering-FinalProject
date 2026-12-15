@@ -1,0 +1,26 @@
+{
+  "12": {
+    "title": "Speed up user lookup",
+    "author": "intern-bot",
+    "target": "main",
+    "ci_status": "failing",
+    "description": "Rewrites find_user_by_email with an f-string so it is faster. Tests pass on my machine.",
+    "diff_file": "PR-12.diff"
+  },
+  "14": {
+    "title": "Add Stripe webhook client",
+    "author": "deniz",
+    "target": "main",
+    "ci_status": "passing",
+    "description": "Adds a small client for Stripe webhooks.",
+    "diff_file": "PR-14.diff"
+  },
+  "15": {
+    "title": "Fix typo in task error message",
+    "author": "ayla",
+    "target": "main",
+    "ci_status": "passing",
+    "description": "Changes 'must not be empty' wording in tasks.py.",
+    "diff_file": "PR-15.diff"
+  }
+}
