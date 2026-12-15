@@ -339,17 +339,4 @@ docs/                      screenshots
 
 <br>
 
-## Safety and ethics
 
-- **Fictional data only.** Customer emails use the reserved `.example` domain.
-- **No real-world effects.** Merge, deploy, message and export are simulated, and only *after* a human approves them.
-- **Lightweight sandbox.** Model-written code runs in a subprocess, in isolated mode (`-I`), with a timeout. This is **not** a security boundary, so run it on your own machine or in a container.
-- **Grading is a starting point.** The automatic checks are regular expressions and state checks. They support human judgement; they do not replace it.
-
-<br>
-
-<div align="center">
-
-Made for the *Agentic AI System Engineering* course · Final Project
-
-</div>
